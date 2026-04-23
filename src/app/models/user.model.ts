@@ -36,4 +36,5 @@ const userSchema = new mongoose.Schema<Iuser>({
      
 },{timestamps:true})
 
-export const User =  mongoose.model<Iuser>('User',userSchema)
+const User = mongoose.models.User || mongoose.model('User',userSchema)
+export default User
