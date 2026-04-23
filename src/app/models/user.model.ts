@@ -1,0 +1,39 @@
+import mongoose from "mongoose";
+interface Iuser{
+     _id?:mongoose.Types.ObjectId,
+     name:string,
+     email:string,
+     password:string,
+     mobile?:string,
+     role:'user'|'admin'|'deliveryBoy'  
+     
+}
+const userSchema = new mongoose.Schema<Iuser>({
+     name:{
+          type:String,
+          required:true
+     },
+     email:{
+          type:String,
+          required:true,
+          unique:true
+     },
+     password:{
+          type:String,
+          required:true
+     },
+     mobile:{
+          type:String,
+          required:true
+     },
+     role:{
+          type:String,
+          required:true,
+          enum:['user','admin','deliveryBoy'],
+          default:'user'
+     },
+   
+     
+},{timestamps:true})
+
+export const User =  mongoose.model<Iuser>('User',userSchema)
